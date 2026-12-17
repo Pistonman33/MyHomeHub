@@ -47,8 +47,8 @@ class Kernel extends ConsoleKernel
 
           // CTT SYNC SCHEDULE
           $cttYear = (int) date('n') >= 9 ? ((int) date('Y') + 1) : (int) date('Y');
-          $schedule->command('ctt:sync --year=' . $cttYear)->monthlyOn(2, '05:00');
-          $schedule->command('ctt:aftt_parse')->monthlyOn(2, '05:30');
+          $schedule->command('ctt:sync --year=' . $cttYear)->weeklyOn(0, '10:00');
+          $schedule->command('ctt:aftt_parse')->weeklyOn(0, '10:10');
 
           // ONLY FOR OVH
           //$this->scheduleRunsHourly($schedule);
